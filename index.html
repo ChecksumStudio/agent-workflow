@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>How I Run Multi-Agent Work | Checksum Studio</title><style>
+:root{color-scheme:only light}
+html{background:#e7e4de!important;scroll-behavior:smooth}
+body{margin:0!important;background:#e7e4de!important;color:#202b2d!important}
+#workflow-document{--ink:#202b2d;--muted:#53605e;--line:#c9cec7;--paper:#f8f7f2;--accent:#275d53;box-sizing:border-box;background:var(--paper)!important;color:var(--ink)!important;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;max-width:1320px;margin:0 auto;min-height:100vh;isolation:isolate;color-scheme:only light}
+#workflow-document *,#workflow-document *::before,#workflow-document *::after{box-sizing:border-box}
+#workflow-document h1,#workflow-document h2,#workflow-document h3,#workflow-document h4{color:var(--ink);background:transparent;line-height:1.25;letter-spacing:-.025em;margin:0;font-weight:600}
+#workflow-document p{margin:10px 0 0;color:var(--muted);background:transparent}
+#workflow-document a{color:var(--accent)}
+#workflow-document .topbar{padding:28px 6%;border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink)}
+#workflow-document .brand{display:flex;gap:16px;align-items:center}
+#workflow-document .brand-mark{font:600 26px/1 Georgia,serif;letter-spacing:-.07em;color:var(--accent)}
+#workflow-document .brand h1{font-size:15px;letter-spacing:.015em}
+#workflow-document .brand p{font-size:12px;margin:2px 0 0;color:var(--muted)}
+#workflow-document main{padding:0 6% 48px;background:var(--paper)}
+#workflow-document .intro{padding:64px 0 48px;max-width:840px}
+#workflow-document .eyebrow{font-size:11px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:650;margin:0 0 18px}
+#workflow-document .intro h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,6.5vw,84px);font-weight:400;line-height:1.02;letter-spacing:-.055em;margin:0 0 28px}
+#workflow-document .intro h2 em{color:var(--accent);font-weight:400}
+#workflow-document .intro p:not(.eyebrow){font-size:18px;line-height:1.65;max-width:760px;margin:14px 0 0}
+#workflow-document .contents{display:flex;flex-wrap:wrap;gap:12px 30px;padding:19px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);background:var(--paper)}
+#workflow-document .contents a{font-size:13px;color:var(--ink);text-decoration:none;font-weight:550;padding:3px 0}
+#workflow-document .contents a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+#workflow-document .contents span{font:11px/1.2 ui-monospace,monospace;color:var(--accent);padding-right:8px}
+#workflow-document a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+#workflow-document .view{padding:52px 0 8px;scroll-margin-top:20px}
+#workflow-document .view+.view{border-top:1px solid var(--line);margin-top:48px}
+#workflow-document .view-head{margin-bottom:30px;max-width:760px}
+#workflow-document .section-number{font:12px/1 ui-monospace,monospace;display:block;color:var(--accent);margin-bottom:18px}
+#workflow-document .view-head .eyebrow{display:none}
+#workflow-document .view-head h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:38px;letter-spacing:-.04em}
+#workflow-document .view-head p{font-size:16px;max-width:690px}
+#workflow-document .section{margin-top:36px}
+#workflow-document .section-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 19px}
+#workflow-document .section-title h3{font-size:17px}
+#workflow-document .section-title span{font-size:12px;color:var(--muted)}
+#workflow-document .flow-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--accent);border-bottom:1px solid var(--line);background:#eeefe8;padding:24px 0}
+#workflow-document .role{padding:0 22px;background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--ink);min-width:0}
+#workflow-document .flow-board .role+.role{border-left:1px solid #c5cdc1}
+#workflow-document .role-tag{display:block;color:var(--accent);font:10px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px}
+#workflow-document .role h4{font-size:17px}
+#workflow-document .role p{font-size:14px;line-height:1.65;margin-top:10px}
+#workflow-document .takeaway{font-size:14px;color:var(--accent);padding:14px 0 18px;margin:0;border-bottom:1px solid var(--line)}
+#workflow-document .role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px}
+#workflow-document .role-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
+#workflow-document .role-grid .role{padding:0 0 0 16px;border-left:2px solid var(--line)}
+#workflow-document .role-grid:not(.two) .role{margin-right:24px}
+#workflow-document .flow-board-maintainer{grid-template-columns:1fr 1.5fr 1fr}
+#workflow-document .fence{margin:32px 0 0;padding:25px 28px;background:#e6ede7;border:0;border-radius:0}
+#workflow-document .fence h3{font:400 24px/1.3 Georgia,serif;letter-spacing:-.02em;color:#214a40}
+#workflow-document .fence p{font-size:14px;color:#344f45}
+#workflow-document .dual-fence{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:23px 0}
+#workflow-document .dual-fence h4{font-size:15px;color:#214a40}
+#workflow-document .layers{list-style:none;padding:0;margin:0}
+#workflow-document .layer{display:grid;grid-template-columns:35px minmax(180px,.75fr) 2fr;gap:20px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
+#workflow-document .layer:last-child{border-bottom:1px solid var(--line)}
+#workflow-document .layer-num{font:12px/1.4 ui-monospace,monospace;color:var(--accent)}
+#workflow-document .layer h4{font-size:16px}
+#workflow-document .layer p{font-size:14px;margin:0}
+#workflow-document .case-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+#workflow-document .case{padding:23px 0;border-top:1px solid var(--line)}
+#workflow-document .case-label{display:block;font:10px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
+#workflow-document .case h4{font-size:17px}
+#workflow-document .case p{font-size:14px}
+#workflow-document .outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+#workflow-document .outcome{border-top:1px solid var(--line);padding:22px 0}
+#workflow-document .outcome h4{font-size:17px}
+#workflow-document .outcome p{font-size:14px}
+#workflow-document .callout{background:#eeefe8;padding:25px 28px}
+#workflow-document .callout h3{font-size:18px}
+#workflow-document .callout p{font-size:14px}
+#workflow-document .economics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:24px 0}
+#workflow-document .cost{border-top:1px solid #b9c4b7;padding-top:10px}
+#workflow-document .cost strong{display:block;color:var(--accent);font-size:14px;font-weight:600}
+#workflow-document .cost span{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:4px}
+#workflow-document .footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;padding-top:18px;border-top:1px solid var(--ink);font-size:11px;letter-spacing:.03em;color:var(--muted)}
+@media(max-width:850px){#workflow-document .flow-board{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}#workflow-document .flow-board .role:nth-child(3){border-left:0}#workflow-document .flow-board-maintainer{grid-template-columns:1fr}#workflow-document .flow-board-maintainer .role+.role{border-left:0;border-top:1px solid var(--line);padding-top:20px}#workflow-document .layer{grid-template-columns:25px 1fr;gap:10px 14px}#workflow-document .layer p{grid-column:2}#workflow-document .economics{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){#workflow-document .topbar{padding:22px 6%}#workflow-document .intro{padding:40px 0 32px}#workflow-document .intro p:not(.eyebrow){font-size:16px}#workflow-document .contents{gap:8px 18px}#workflow-document .contents a{font-size:12px}#workflow-document .view{padding-top:36px}#workflow-document .view-head h2{font-size:31px}#workflow-document .role-grid,#workflow-document .role-grid.two,#workflow-document .case-list,#workflow-document .outcomes,#workflow-document .dual-fence{grid-template-columns:1fr;gap:22px}#workflow-document .case-list,#workflow-document .outcomes{gap:0}#workflow-document .flow-board{grid-template-columns:1fr;padding:18px 0}#workflow-document .flow-board .role+.role{border-left:0;border-top:1px solid var(--line);padding-top:18px}#workflow-document .role{padding:0 18px}#workflow-document .fence,#workflow-document .callout{padding:22px 20px}#workflow-document .economics{grid-template-columns:repeat(2,1fr)}#workflow-document .role-grid:not(.two) .role{margin:0}#workflow-document .view+.view{margin-top:32px}}
+@media print{html,body,#workflow-document{background:white!important}#workflow-document{max-width:none;font-size:11pt}#workflow-document main{background:white;padding:0}#workflow-document .topbar{padding:0 0 18px;background:white}#workflow-document .contents{display:none}#workflow-document .intro{padding:30px 0}#workflow-document .intro h2{font-size:54px}#workflow-document .view{break-before:page}#workflow-document .view:first-of-type{break-before:auto}#workflow-document .role,#workflow-document .layer,#workflow-document .case,#workflow-document .outcome,#workflow-document .fence{break-inside:avoid}}
+</style></head><body><div id="workflow-document" style="background:#f8f7f2;color:#202b2d">
+<header class="topbar"><div class="topbar-inner"><div class="brand"><div class="brand-mark" aria-hidden="true">[cs]</div><div><h1>Checksum Studio</h1><p>Personal operating architecture</p></div></div></div></header>
+<main>
+<div class="intro"><p class="eyebrow">Authority, initiative, and continuity</p><h2>Fences,<br><em>not prisons.</em></h2><p>I use agents to build and ship projects. The workflow separates execution from decision making while keeping judgment, creativity, and initiative close to the work.</p><p>The design addresses recurring problems: helpers expanding their remit, context loss changing the task, verification becoming a substitute for judgment, and coordination consuming the time it was supposed to save.</p></div>
+<nav class="contents" aria-label="Contents"><a href="#view-roles"><span>01</span>Roles</a><a href="#view-loop"><span>02</span>Workflow</a><a href="#view-decisions"><span>03</span>Decisions</a><a href="#view-continuity"><span>04</span>Continuity</a><a href="#view-design"><span>05</span>Design principles</a></nav>
+
+<section class="view" id="view-roles" aria-labelledby="heading-roles">
+<div class="view-head"><div><span class="section-number">01</span><p class="eyebrow">Responsibility follows the work</p><h2 id="heading-roles">Who owns what</h2><p>Each role has a job to carry through and a boundary around the decisions it can make.</p></div></div>
+<div class="section-title"><h3>Project work</h3></div>
+<div class="flow-board">
+<article class="role role-human"><span class="role-tag">01 / Direction</span><h4>Me</h4><p>I set the purpose, priorities, budget, and consequential approvals.</p></article>
+<article class="role role-thinker"><span class="role-tag">02 / Coordination</span><h4>Project orchestrator</h4><p>Maintains the project trajectory, sequences work, and coordinates the agents responsible for each part.</p></article>
+<article class="role role-parent"><span class="role-tag">03 / Ownership</span><h4>Project parents</h4><p>Own a defined area of work: technical judgment, worker direction, integration, and acceptance.</p></article>
+<article class="role role-worker"><span class="role-tag">04 / Execution</span><h4>Workers</h4><p>Investigate, implement, test, or review a bounded task. Return the result and the evidence needed to judge it.</p></article>
+</div>
+<p class="takeaway">Work moves outward with a defined objective. Evidence returns to the agent that owns the decision.</p>
+<div class="role-grid two">
+<article class="role role-advisory"><span class="role-tag">Specialist contribution</span><h4>Sidekicks and specialists</h4><p>Contribute expertise or creative alternatives to the project. Their contribution can shape the work without making them its owner.</p></article>
+<article class="role role-verifier"><span class="role-tag">Independent challenge</span><h4>Reviewers</h4><p>Check the work against the original objective and look for what the working explanation missed. The owner uses that evidence to decide whether the result is ready.</p></article>
+</div>
+<div class="section"><div class="section-title"><h3>Personal Maintainer</h3><span>A separate responsibility</span></div>
+<div class="flow-board flow-board-maintainer">
+<article class="role role-human"><span class="role-tag">Entry point</span><h4>Me</h4><p>I open work on the shared setup and decide when its scope should change.</p></article>
+<article class="role role-maintainer"><span class="role-tag">System ownership</span><h4>Maintainer</h4><p>Owns shared infrastructure, operating rules, recovery, and integration. Directs its own workers and accepts their results.</p></article>
+<article class="role role-worker"><span class="role-tag">Bounded support</span><h4>Maintainer workers</h4><p>Handle defined investigations, changes, and checks, returning evidence directly to Maintainer.</p></article>
+</div><p class="takeaway">Keeping Maintainer separate prevents a project problem from quietly becoming permission to redesign the shared system.</p></div>
+<div class="fence"><h3>A boundary at both ends</h3><div class="dual-fence"><div class="fence-end"><h4>The sender routes</h4><p>Assigns work to the role that owns the outcome.</p></div><div class="fence-bridge"><h4>Agents communicate directly</h4><p>Messages carry context and requests.</p></div><div class="fence-end"><h4>The receiver checks</h4><p>Confirms the work belongs within its responsibility before acting.</p></div></div><p>Access to another agent, machine, or tool does not transfer ownership of its work.</p></div>
+</section>
+
+<section class="view" id="view-loop" aria-labelledby="heading-loop">
+<div class="view-head"><div><span class="section-number">02</span><p class="eyebrow">From request to accepted result</p><h2 id="heading-loop">How work moves</h2><p>The owning agent carries judgment through the whole task, including the decision to stop.</p></div></div>
+<ol class="layers loop-steps">
+<li class="layer layer-system"><span class="layer-num">1</span><h4>Understand the outcome</h4><p>Recover the goal, constraints, what must be preserved, available authority, budget, and the condition for completion.</p></li>
+<li class="layer layer-workspace"><span class="layer-num">2</span><h4>Ground the decision</h4><p>Read the source or inspect the state that matters. Keep observations, interpretations, and unresolved contradictions distinct.</p></li>
+<li class="layer layer-task"><span class="layer-num">3</span><h4>Choose the route</h4><p>Keep a small decisive action with the owner when that is cheaper. Delegate bulk investigation, implementation, and repeated checks with a clear task boundary.</p></li>
+<li class="layer layer-global"><span class="layer-num">4</span><h4>Check material changes</h4><p>Use a scope review when the objective, next step, or recovered context could change the work. Bring consequential changes to me.</p></li>
+<li class="layer layer-task"><span class="layer-num">5</span><h4>Execute and correct</h4><p>Give workers the objective, relevant context, permitted changes, acceptance criteria, and stopping point. Return routine defects to the worker responsible for them.</p></li>
+<li class="layer layer-lane"><span class="layer-num">6</span><h4>Inspect and integrate</h4><p>The owner examines the result, resolves conflicts, and integrates it. Independent review tests the original objective and assumptions.</p></li>
+<li class="layer layer-workspace"><span class="layer-num">7</span><h4>Check actual behavior</h4><p>Verify that the requested outcome works. A successful component check or confident completion message does not establish that the whole task succeeded.</p></li>
+<li class="layer layer-system"><span class="layer-num">8</span><h4>Preserve continuity and finish</h4><p>Update the existing record of durable decisions and state. Keep the evidence needed for recovery, then stop at the agreed outcome or unresolved decision.</p></li>
+</ol>
+<div class="fence"><h3>Initiative stays alive</h3><p>Agents can identify risks, propose alternatives, and suggest useful next moves. Acting on additional work is a separate decision from noticing that it could be useful.</p></div>
+</section>
+
+<section class="view" id="view-decisions" aria-labelledby="heading-decisions">
+<div class="view-head"><div><span class="section-number">03</span><p class="eyebrow">Match the response to the problem</p><h2 id="heading-decisions">Decisions in practice</h2><p>The point is to place work where it can be handled well without losing its owner.</p></div></div>
+<div class="case-list">
+<article class="case"><span class="case-label">Keep judgment close</span><h4>One crucial source determines the answer</h4><p>The owner reads it directly. Delegation should not separate the decision from the evidence needed to make it.</p></article>
+<article class="case"><span class="case-label">Delegate volume</span><h4>A task requires many reads or repeated checks</h4><p>A worker handles the bounded investigation and returns the relevant findings, contradictions, and evidence.</p></article>
+<article class="case"><span class="case-label">Keep small actions small</span><h4>A correction is obvious and contained</h4><p>The owner can make a tiny direct fix when routing it elsewhere would cost more. Repeated edit-and-test cycles belong with a worker.</p></article>
+<article class="case"><span class="case-label">Repair at the right layer</span><h4>A worker returns a routine defect</h4><p>The worker corrects its own result. The parent retains direction and acceptance without taking over the implementation loop.</p></article>
+<article class="case"><span class="case-label">Reconsider the decision</span><h4>Evidence contradicts the plan</h4><p>The worker brings the contradiction back to the owner. The owner revisits the assumption or scope before more execution accumulates.</p></article>
+<article class="case"><span class="case-label">Escalate with context</span><h4>Work hits a blocker or an authority boundary</h4><p>Preserve the current state, explain the obstacle, and bring the unresolved decision to the person or agent that owns it.</p></article>
+</div>
+<div class="section"><div class="section-title"><h3>Supporting controls</h3></div><div class="role-grid">
+<article class="role role-advisory"><h4>Scope review</h4><p>Checks a proposed transition against the original objective and constraints. Supplies evidence to the decision owner.</p></article>
+<article class="role role-advisory"><h4>Evidence ordering</h4><p>Prioritizes which sources to inspect when several are plausible, while keeping conflicting evidence available.</p></article>
+<article class="role role-worker"><h4>Task continuity</h4><p>Keeps corrections and follow-up with the same bounded worker when retained context makes that useful.</p></article>
+</div></div>
+</section>
+
+<section class="view" id="view-continuity" aria-labelledby="heading-continuity">
+<div class="view-head"><div><span class="section-number">04</span><p class="eyebrow">Keep meaning intact across handoffs</p><h2 id="heading-continuity">Memory &amp; recovery</h2><p>Durable context helps an agent resume the right work instead of reconstructing a different task from fragments.</p></div></div>
+<div class="role-grid two">
+<article class="role role-maintainer"><h4>One maintained home for each decision</h4><p>Update the existing record of the objective, decisions, current state, and remaining questions. Avoid competing copies that drift apart.</p></article>
+<article class="role role-parent"><h4>Recover before extending</h4><p>After a context reset, recover the task and its boundaries before choosing the next move. Remembering a task is part of continuing it.</p></article>
+<article class="role role-worker"><h4>Preserve the failure</h4><p>Keep the task identifier, observed error, current state, and available result. Establish what happened before repeating an action that may already have run.</p></article>
+<article class="role role-thinker"><h4>Keep roles distinct</h4><p>Reading another agent’s instructions or receiving its notes does not change the reader’s role. Useful context travels without transferring authority.</p></article>
+</div>
+<div class="section"><div class="section-title"><h3>Recovery follows ownership</h3></div><div class="case-list">
+<article class="case"><h4>A task problem</h4><p>Returns to its project owner with the evidence needed to decide what to do next.</p></article>
+<article class="case"><h4>A shared infrastructure problem</h4><p>Comes to me for a Maintainer task. Shared repairs stay separate from the project that first encountered the failure.</p></article>
+</div></div>
+</section>
+
+<section class="view" id="view-design" aria-labelledby="heading-design">
+<div class="view-head"><div><span class="section-number">05</span><p class="eyebrow">Useful autonomy, manageable cost</p><h2 id="heading-design">What the design protects</h2><p>The workflow is judged by accepted work and the effort it takes to get there.</p></div></div>
+<div class="outcomes">
+<article class="outcome"><h4>Initiative without uninvited expansion</h4><p>Keep creative contributions and useful proposals available while preserving who decides what gets acted on.</p></article>
+<article class="outcome"><h4>Judgment without execution overload</h4><p>Keep owners close to the decisive evidence while routing repetitive work outward.</p></article>
+<article class="outcome"><h4>Review that can disagree</h4><p>Give reviewers the original objective and relevant sources so they can challenge the framing as well as the implementation.</p></article>
+<article class="outcome"><h4>Continuity without role drift</h4><p>Carry decisions and task state across resets without quietly changing who owns the work.</p></article>
+<article class="outcome"><h4>Corrections without timidity</h4><p>Address the specific failure while preserving useful capability, judgment, and initiative.</p></article>
+<article class="outcome"><h4>Less supervision and relay work</h4><p>Let agents coordinate within their responsibilities and bring back decisions that actually need my attention.</p></article>
+</div>
+<div class="section callout"><h3>Count the whole cost</h3><div class="economics"><div class="cost"><strong>Judgment</strong><span>direction and integration</span></div><div class="cost"><strong>Execution</strong><span>worker effort</span></div><div class="cost"><strong>Review</strong><span>independent checks</span></div><div class="cost"><strong>Retries</strong><span>correction overhead</span></div><div class="cost"><strong>My time</strong><span>supervision and relay</span></div></div><p>A cheap worker or a busy agent network can still make the whole task expensive. The aim is reliable completion with less avoidable context growth, rework, and human coordination.</p></div>
+<div class="section role-grid two"><article class="role role-parent"><h4>Behavioral rules</h4><p>Define ownership, interpretation, escalation, and how agents should exercise judgment.</p></article><article class="role role-transport"><h4>Mechanical controls</h4><p>Provide specific runtime capabilities and restrictions. Their actual behavior is checked separately from the rules agents are asked to follow.</p></article></div>
+<div class="fence"><h3>The workflow adapts too</h3><p>Observe what happens during real work, change the part that failed, and check what the correction does to the rest of the system. A temporary workaround should not silently become a permanent restriction.</p></div>
+</section>
+<footer class="footer"><span>Checksum Studio · Personal multi-agent workflow</span><span>Architecture snapshot: October 2026</span></footer>
+</main>
+
+</div></body></html>
