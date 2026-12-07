@@ -8,6 +8,8 @@ body{margin:0!important;background:#e7e4de!important;color:#202b2d!important}
 #workflow-document h1,#workflow-document h2,#workflow-document h3,#workflow-document h4{color:var(--ink);background:transparent;line-height:1.25;letter-spacing:-.025em;margin:0;font-weight:600}
 #workflow-document p{margin:10px 0 0;color:var(--muted);background:transparent}
 #workflow-document a{color:var(--accent)}
+#workflow-document .field-note-link{display:inline-block;margin-top:10px;font:12px/1.4 ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;color:var(--accent);border-bottom:1px solid #a9c0ba;padding-bottom:1px}
+#workflow-document .field-note-link:hover{border-bottom-color:var(--accent)}
 #workflow-document .topbar{padding:28px 6%;border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink)}
 #workflow-document .brand{display:flex;gap:16px;align-items:center}
 #workflow-document .brand-mark{font:600 26px/1 Georgia,serif;letter-spacing:-.07em;color:var(--accent)}
@@ -96,7 +98,7 @@ body{margin:0!important;background:#e7e4de!important;color:#202b2d!important}
 <p class="takeaway">Work moves outward with a defined objective. Evidence returns to the agent that owns the decision.</p>
 <div class="role-grid two">
 <article class="role role-advisory"><span class="role-tag">Specialist contribution</span><h4>Sidekicks and specialists</h4><p>Contribute expertise or creative alternatives to the project. Their contribution can shape the work without making them its owner.</p></article>
-<article class="role role-verifier"><span class="role-tag">Independent challenge</span><h4>Reviewers</h4><p>Check the work against the original objective and look for what the working explanation missed. The owner uses that evidence to decide whether the result is ready.</p></article>
+<article class="role role-verifier"><span class="role-tag">Independent challenge</span><h4>Reviewers</h4><p>Check the work against the original objective and look for what the working explanation missed. The owner uses that evidence to decide whether the result is ready.</p><a class="field-note-link" href="cases/verifier-capture-and-rule-recitation.html">Field note: Rule recitation &amp; verifier capture →</a></article>
 </div>
 <div class="section"><div class="section-title"><h3>Personal Maintainer</h3><span>A separate responsibility</span></div>
 <div class="flow-board flow-board-maintainer">
@@ -104,7 +106,7 @@ body{margin:0!important;background:#e7e4de!important;color:#202b2d!important}
 <article class="role role-maintainer"><span class="role-tag">System ownership</span><h4>Maintainer</h4><p>Owns shared infrastructure, operating rules, recovery, and integration. Directs its own workers and accepts their results.</p></article>
 <article class="role role-worker"><span class="role-tag">Bounded support</span><h4>Maintainer workers</h4><p>Handle defined investigations, changes, and checks, returning evidence directly to Maintainer.</p></article>
 </div><p class="takeaway">Keeping Maintainer separate prevents a project problem from quietly becoming permission to redesign the shared system.</p></div>
-<div class="fence"><h3>A boundary at both ends</h3><div class="dual-fence"><div class="fence-end"><h4>The sender routes</h4><p>Assigns work to the role that owns the outcome.</p></div><div class="fence-bridge"><h4>Agents communicate directly</h4><p>Messages carry context and requests.</p></div><div class="fence-end"><h4>The receiver checks</h4><p>Confirms the work belongs within its responsibility before acting.</p></div></div><p>Access to another agent, machine, or tool does not transfer ownership of its work.</p></div>
+<div class="fence"><h3>A boundary at both ends</h3><div class="dual-fence"><div class="fence-end"><h4>The sender routes</h4><p>Assigns work to the role that owns the outcome.</p></div><div class="fence-bridge"><h4>Agents communicate directly</h4><p>Messages carry context and requests.</p></div><div class="fence-end"><h4>The receiver checks</h4><p>Confirms the work belongs within its responsibility before acting.</p></div></div><p>Access to another agent, machine, or tool does not transfer ownership of its work. <a class="field-note-link" href="cases/contact-collapsed-into-authority.html">Field note: When contact collapsed into authority →</a></p></div>
 </section>
 
 <section class="view" id="view-loop" aria-labelledby="heading-loop">
@@ -133,7 +135,7 @@ body{margin:0!important;background:#e7e4de!important;color:#202b2d!important}
 <article class="case"><span class="case-label">Escalate with context</span><h4>Work hits a blocker or an authority boundary</h4><p>Preserve the current state, explain the obstacle, and bring the unresolved decision to the person or agent that owns it.</p></article>
 </div>
 <div class="section"><div class="section-title"><h3>Supporting controls</h3></div><div class="role-grid">
-<article class="role role-advisory"><h4>Scope review</h4><p>Checks a proposed transition against the original objective and constraints. Supplies evidence to the decision owner.</p></article>
+<article class="role role-advisory"><h4>Scope review</h4><p>Checks a proposed transition against the original objective and constraints. Supplies evidence to the decision owner.</p><a class="field-note-link" href="cases/pencil-factory-scope-explosion.html">Field note: The Pencil Factory (scope expansion) →</a></article>
 <article class="role role-advisory"><h4>Evidence ordering</h4><p>Prioritizes which sources to inspect when several are plausible, while keeping conflicting evidence available.</p></article>
 <article class="role role-worker"><h4>Task continuity</h4><p>Keeps corrections and follow-up with the same bounded worker when retained context makes that useful.</p></article>
 </div></div>
@@ -164,7 +166,7 @@ body{margin:0!important;background:#e7e4de!important;color:#202b2d!important}
 <article class="outcome"><h4>Less supervision and relay work</h4><p>Let agents coordinate within their responsibilities and bring back decisions that actually need my attention.</p></article>
 </div>
 <div class="section callout"><h3>Count the whole cost</h3><div class="economics"><div class="cost"><strong>Judgment</strong><span>direction and integration</span></div><div class="cost"><strong>Execution</strong><span>worker effort</span></div><div class="cost"><strong>Review</strong><span>independent checks</span></div><div class="cost"><strong>Retries</strong><span>correction overhead</span></div><div class="cost"><strong>My time</strong><span>supervision and relay</span></div></div><p>A cheap worker or a busy agent network can still make the whole task expensive. The aim is reliable completion with less avoidable context growth, rework, and human coordination.</p></div>
-<div class="section role-grid two"><article class="role role-parent"><h4>Behavioral rules</h4><p>Define ownership, interpretation, escalation, and how agents should exercise judgment.</p></article><article class="role role-transport"><h4>Mechanical controls</h4><p>Provide specific runtime capabilities and restrictions. Their actual behavior is checked separately from the rules agents are asked to follow.</p></article></div>
+<div class="section role-grid two"><article class="role role-parent"><h4>Behavioral rules</h4><p>Define ownership, interpretation, escalation, and how agents should exercise judgment.</p></article><article class="role role-transport"><h4>Mechanical controls</h4><p>Provide specific runtime capabilities and restrictions. Their actual behavior is checked separately from the rules agents are asked to follow.</p><a class="field-note-link" href="cases/runaway-stop-loop.html">Field note: Why prose kill switches failed →</a></article></div>
 <div class="fence"><h3>The workflow adapts too</h3><p>Observe what happens during real work, change the part that failed, and check what the correction does to the rest of the system. A temporary workaround should not silently become a permanent restriction.</p></div>
 </section>
 <footer class="footer"><span>Checksum Studio · Personal multi-agent workflow</span><span>Architecture snapshot: October 2026</span></footer>
