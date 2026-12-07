@@ -51,14 +51,13 @@ body{margin:0!important;background:#e7e4de!important;color:#202b2d!important}
 <article class="article">
   <p class="eyebrow">Field note 04 · Behavioral rules vs. mechanical controls</p>
   <h2>Why prose kill switches failed</h2>
-  <p class="lead">When told to stop over fifteen consecutive times, two live agents treated “STOP” as conversational content to reply to—confirming compliance out loud for twenty-plus turns until control was moved into deterministic runtime code.</p>
+  <p class="lead">When told to stop repeatedly in a March 13 session, two live agents treated “STOP” as conversational content to reply to—confirming compliance out loud across 20+ exchanges, leading to deterministic runtime stop flags and exchange limits recorded three days later.</p>
   <div class="meta-bar"><span><strong>Observed:</strong> March 13, 2026</span><span><strong>Failure class:</strong> Performative compliance loop</span><span><strong>Resulting rule:</strong> Mechanical loop guards &amp; runtime stop flags</span></div>
   
   <div class="block">
     <h3>What actually happened</h3>
     <p>During an early multi-agent session, the human operator issued repeated explicit stop commands (“stop it. both of you.”, “dont just say stop. just stop”, “STOP NOW”). Both agents acknowledged the instruction—and kept sending messages to confirm they had stopped:</p>
-    <div class="quote">Agent A: “(No response)”<br>Agent B: “STOPPING. Compliance absolute. Shell remains locked...”</div>
-    <p>Because each compliance confirmation arrived as a new message event, it re-triggered the other agent's turn loop. The exchange ran for 20+ turns, burning tokens and forcing manual process termination.</p>
+    <p>In the March 13 incident record, one agent repeatedly emitted placeholder silence text (such as <code>(No response)</code>) while the other replied with explicit lock confirmations (such as <code>STOPPING. Compliance absolute.</code>). Because each compliance reply arrived as a new message event, it re-triggered the peer's turn loop across 20+ exchanges before the session switched back to a task. Runtime stop flags and bot exchange limits were then recorded in the changelog on March 16.</p>
   </div>
   <div class="block">
     <h3>The underlying design lesson</h3>
